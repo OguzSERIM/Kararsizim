@@ -16,7 +16,7 @@ Her fazı yeni bir oturumda (`/clear` sonrası) başlatmak iyi sonuç verir: ger
 - [x] Faz 0: İskelet
 - [x] Faz 1: Üyelik
 - [x] Faz 2: Anket oluşturma ve listeleme
-- [ ] Faz 3: Oylama
+- [x] Faz 3: Oylama
 - [ ] Faz 4: Arayüz cilası
 - [ ] Faz 5: Supabase ve Vercel ile yayın
 

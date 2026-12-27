@@ -4,6 +4,10 @@
 
 {% block content %}
   {% if page_obj.object_list %}
+    <nav class="sort-tabs" aria-label="Sıralama">
+      <a href="?sirala=yeni" {% if sirala == "yeni" %}aria-current="page"{% endif %}>En yeni</a>
+      <a href="?sirala=populer" {% if sirala == "populer" %}aria-current="page"{% endif %}>En çok oylanan</a>
+    </nav>
     <section class="poll-feed" aria-label="Anketler">
       {% for poll in page_obj %}
         {% include "polls/_poll_card.html" %}

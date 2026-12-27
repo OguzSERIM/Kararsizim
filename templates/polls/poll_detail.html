@@ -6,12 +6,8 @@
   <article class="poll-card poll-detail">
     <p class="poll-meta">@{{ poll.author.username }} · {{ poll.created_at|timesince }} önce</p>
     <h1 class="poll-question">{{ poll.question }}</h1>
-    <ul class="option-list">
-      {% for option in poll.options.all %}
-        <li class="option opt-{{ option.position }}">{{ option.text }}</li>
-      {% endfor %}
-    </ul>
-    {% if is_owner %}
+    {% include "polls/_vote_block.html" %}
+    {% if poll.is_owner %}
       <p class="card-actions"><a href="{% url 'polls:delete' poll.pk %}">Anketi sil</a></p>
     {% endif %}
   </article>

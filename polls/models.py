@@ -55,3 +55,53 @@ class Option(models.Model):
 
     def __str__(self):
         return self.text
+
+
+class Vote(models.Model):
+    """Bir kişinin bir ankete verdiği tek oy. Oyu ya üye ya misafir (visitor_id) verir."""
+
+    poll = models.ForeignKey(
+        Poll,
+        on_delete=models.CASCADE,
+        related_name="votes",
+    )
+    option = models.ForeignKey(
+        Option,
+        on_delete=models.CASCADE,
+        related_name="votes",
+    )
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="votes",
+        null=True,
+        blank=True,
+    )
+    visitor_id = models.UUIDField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        verbose_name = "oy"
+        verbose_name_plural = "oylar"
+        constraints = [
+            models.CheckConstraint(
+                condition=(
+                    Q(user__isnull=False, visitor_id__isnull=True)
+                    | Q(user__isnull=True, visitor_id__isnull=False)
+                ),
+                name="vote_has_exactly_one_voter",
+            ),
+            models.UniqueConstraint(
+                fields=["poll", "user"],
+                condition=Q(user__isnull=False),
+                name="unique_vote_per_user",
+            ),
+            models.UniqueConstraint(
+                fields=["poll", "visitor_id"],
+                condition=Q(visitor_id__isnull=False),
+                name="unique_vote_per_visitor",
+            ),
+        ]
+
+    def __str__(self):
+        return f"{self.poll_id}:{self.option_id}"

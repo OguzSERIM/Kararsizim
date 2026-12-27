@@ -118,3 +118,94 @@ textarea, .field input[type="text"], .field input[maxlength] { font: inherit; }
 .submit-button--danger { background: var(--danger); }
 
 .page-title + .poll-feed { margin-top: 0; }
+/* Oy verme ve sonuç çubukları */
+
+.vote-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.option-button {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.65rem 0.9rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--ink);
+  text-align: left;
+  border: 0;
+  border-radius: var(--radius-control);
+  cursor: pointer;
+}
+
+.option-button:disabled { opacity: 0.6; cursor: progress; }
+
+.option-bar {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 44px;
+  padding: 0.65rem 0.9rem;
+  border-radius: var(--radius-control);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.option-bar-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: -1;
+  transition: width 0.6s ease-out;
+}
+
+.option-bar.opt-1 .option-bar-fill { background: var(--opt-1); }
+.option-bar.opt-2 .option-bar-fill { background: var(--opt-2); }
+.option-bar.opt-3 .option-bar-fill { background: var(--opt-3); }
+.option-bar.opt-4 .option-bar-fill { background: var(--opt-4); }
+.option-bar.opt-5 .option-bar-fill { background: var(--opt-5); }
+
+.option-bar-value { font-variant-numeric: tabular-nums; }
+
+.vote-total { color: var(--muted); font-size: 0.95rem; margin: 0.75rem 0 0; }
+
+.vote-status { color: var(--ink); font-weight: 600; min-height: 1.5em; margin: 0.25rem 0 0; }
+
+.owner-stats {
+  list-style: none;
+  padding: 0;
+  margin: 0.75rem 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.sort-tabs {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.sort-tabs a[aria-current="page"] { color: var(--ink); text-decoration: underline; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .option-bar-fill { transition: none; }
+}

@@ -1,9 +1,5 @@
 <article class="poll-card">
   <p class="poll-meta">@{{ poll.author.username }} · {{ poll.created_at|timesince }} önce</p>
   <h2 class="poll-question"><a href="{% url 'polls:detail' poll.pk %}">{{ poll.question }}</a></h2>
-  <ul class="option-list">
-    {% for option in poll.options.all %}
-      <li class="option opt-{{ option.position }}">{{ option.text }}</li>
-    {% endfor %}
-  </ul>
+  {% include "polls/_vote_block.html" %}
 </article>

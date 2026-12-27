@@ -1,0 +1,35 @@
+<div class="vote-block" data-poll-id="{{ poll.pk }}">
+  {% if poll.my_vote_option_id %}
+    <ul class="vote-list">
+      {% for option in poll.results %}
+        <li>
+          <div class="option-bar opt-{{ option.position }}">
+            <span class="option-bar-fill" style="width: {{ option.percent }}%"></span>
+            <span class="option-bar-label">{% if option.selected %}<span aria-hidden="true">✓</span> <span class="visually-hidden">Senin seçimin:</span> {% endif %}{{ option.text }}</span>
+            <span class="option-bar-value">{{ option.percent }}%</span>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <form method="post" action="{% url 'polls:vote' poll.pk %}" class="vote-form">
+      {% csrf_token %}
+      <ul class="vote-list">
+        {% for option in poll.results %}
+          <li>
+            <button type="submit" name="option_id" value="{{ option.id }}" class="option-button opt-{{ option.position }}">{{ option.text }}</button>
+          </li>
+        {% endfor %}
+      </ul>
+    </form>
+    {% if poll.is_owner %}
+      <ul class="owner-stats" aria-label="Sonuçlar (yalnızca sen görürsün)">
+        {% for option in poll.results %}
+          <li>{{ option.text }}: {{ option.votes }} oy (%{{ option.percent }})</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  {% endif %}
+  <p class="vote-total">{{ poll.total_votes }} oy</p>
+  <p class="vote-status" aria-live="polite"></p>
+</div>
