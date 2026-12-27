@@ -607,7 +607,7 @@ Parolaları ve bağlantı adreslerini Claude Code sohbetine yapıştırma.
 - [x] Kayıt, anket oluşturma, misafir oyu ve üye oyu canlıda çalışıyor
 - [ ] Yeniden yayınlamadan sonra veriler duruyor
 - [x] Olmayan bir adres, hata ayıklama ekranı yerine özel 404 sayfasını gösteriyor
-- [ ] Supabase'de Data API kapalı
+- [x] Supabase'de Data API kapalı
 - [x] Depoda hiçbir gizli bilgi yok
 
 **Prompt**
