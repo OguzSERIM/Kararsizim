@@ -13,7 +13,7 @@ Her fazı yeni bir oturumda (`/clear` sonrası) başlatmak iyi sonuç verir: ger
 
 ### İlerleme
 
-- [ ] Faz 0: İskelet
+- [x] Faz 0: İskelet
 - [ ] Faz 1: Üyelik
 - [ ] Faz 2: Anket oluşturma ve listeleme
 - [ ] Faz 3: Oylama

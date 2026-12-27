@@ -18,6 +18,7 @@ python manage.py createsuperuser
 ```
 
 ## Çalışma kuralları
+- Ana dal `master`. Yeni işler `master` üzerinden yapılır, commit onay olmadan atılmaz.
 - Kod, değişken ve dosya adları İngilizce; arayüz metinleri Türkçe ve "sen" dilinde.
 - Listede olmayan paket eklenmez. Önce kullanıcıya sorulur.
 - React, Tailwind, Bootstrap, jQuery, npm ve derleme adımı kullanılmaz.
