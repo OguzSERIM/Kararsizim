@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Anketlerim · Kararsızım{% endblock %}
+
+{% block content %}
+  <h1 class="page-title">Anketlerim</h1>
+  {% if page_obj.object_list %}
+    <section class="poll-feed" aria-label="Anketlerim">
+      {% for poll in page_obj %}
+        {% include "polls/_poll_card.html" %}
+        <p class="card-actions"><a href="{% url 'polls:delete' poll.pk %}">Anketi sil</a></p>
+      {% endfor %}
+    </section>
+    {% include "polls/_pagination.html" %}
+  {% else %}
+    <section class="empty-state">
+      <p>Henüz anket oluşturmadın.</p>
+      <a class="nav-cta" href="{% url 'polls:create' %}">Anket oluştur</a>
+    </section>
+  {% endif %}
+{% endblock %}

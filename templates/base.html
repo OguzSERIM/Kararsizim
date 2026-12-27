@@ -9,20 +9,24 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Figtree:wght@400;600;700&display=swap">
   <link rel="stylesheet" href="{% static 'css/tokens.css' %}">
   <link rel="stylesheet" href="{% static 'css/base.css' %}">
+  <link rel="stylesheet" href="{% static 'css/components.css' %}">
 </head>
 <body>
   <header class="site-header">
     <a class="site-logo" href="/">Kararsızım</a>
     <nav class="site-nav" aria-label="Hesap">
       {% if user.is_authenticated %}
+        <a href="{% url 'polls:create' %}" class="nav-cta">Anket oluştur</a>
+        <a href="{% url 'polls:my_polls' %}">Anketlerim</a>
         <span class="site-user">@{{ user.username }}</span>
         <form method="post" action="{% url 'accounts:logout' %}" class="inline-form">
           {% csrf_token %}
           <button type="submit" class="link-button">Çıkış yap</button>
         </form>
       {% else %}
+        <a href="{% url 'polls:create' %}" class="nav-cta">Anket oluştur</a>
         <a href="{% url 'accounts:login' %}">Giriş yap</a>
-        <a href="{% url 'accounts:register' %}" class="nav-cta">Kayıt ol</a>
+        <a href="{% url 'accounts:register' %}">Kayıt ol</a>
       {% endif %}
     </nav>
   </header>

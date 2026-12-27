@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Anket oluştur · Kararsızım{% endblock %}
+
+{% block content %}
+  <div class="form-card form-card--wide">
+    <h1>Anket oluştur</h1>
+
+    <form method="post" action="" id="poll-form" novalidate>
+      {% csrf_token %}
+      {% if form.non_field_errors %}
+        <div class="form-error" role="alert">{{ form.non_field_errors|join:" " }}</div>
+      {% endif %}
+
+      <div class="field">
+        <label for="{{ form.question.id_for_label }}">{{ form.question.label }}</label>
+        {{ form.question }}
+        <p class="counter" data-counter-for="{{ form.question.id_for_label }}" data-max="140" aria-live="off">0 / 140</p>
+        {% if form.question.errors %}
+          <ul class="errorlist">{% for error in form.question.errors %}<li>{{ error }}</li>{% endfor %}</ul>
+        {% endif %}
+      </div>
+
+      {% for field in form %}{% if field.name|slice:":7" == "option_" %}
+        <div class="field option-field" data-option-index="{{ forloop.counter }}">
+          <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %}{% else %} <span class="optional">(isteğe bağlı)</span>{% endif %}</label>
+          {{ field }}
+          <button type="button" class="remove-option" data-remove-option="{{ forloop.counter }}">Kaldır</button>
+          {% if field.errors %}
+            <ul class="errorlist">{% for error in field.errors %}<li>{{ error }}</li>{% endfor %}</ul>
+          {% endif %}
+        </div>
+      {% endif %}{% endfor %}
+
+      <button type="button" class="add-option" id="add-option" hidden>Seçenek ekle</button>
+
+      <button type="submit" class="submit-button">Anketi yayınla</button>
+    </form>
+  </div>
+  <script src="{% static 'js/poll-form.js' %}" defer></script>
+{% endblock %}

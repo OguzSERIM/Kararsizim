@@ -1,0 +1,120 @@
+/* Anket kartları ve seçenek renkleri */
+
+.page-title { font-size: 1.75rem; margin-top: 0; }
+
+.poll-feed {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 720px) {
+  .poll-feed { grid-template-columns: 1fr 1fr; }
+  .container { max-width: 960px; }
+  .form-card { max-width: 440px; }
+}
+
+.poll-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  padding: 1.25rem;
+}
+
+.poll-meta { color: var(--muted); font-size: 0.9rem; margin: 0 0 0.4rem; }
+
+.poll-question {
+  font-size: 1.2rem;
+  margin: 0 0 0.9rem;
+}
+
+.poll-question a { color: var(--ink); text-decoration: none; }
+
+.poll-detail .poll-question { font-size: 1.6rem; }
+
+.option-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.option {
+  color: var(--ink);
+  border-radius: var(--radius-control);
+  padding: 0.65rem 0.9rem;
+  font-weight: 600;
+  min-height: 44px;
+}
+
+.opt-1 { background: var(--opt-1-soft); border-left: 6px solid var(--opt-1); }
+.opt-2 { background: var(--opt-2-soft); border-left: 6px solid var(--opt-2); }
+.opt-3 { background: var(--opt-3-soft); border-left: 6px solid var(--opt-3); }
+.opt-4 { background: var(--opt-4-soft); border-left: 6px solid var(--opt-4); }
+.opt-5 { background: var(--opt-5-soft); border-left: 6px solid var(--opt-5); }
+
+.card-actions { margin: 0.9rem 0 0; font-size: 0.95rem; }
+
+.back-link { margin-top: 1rem; }
+
+.empty-state {
+  text-align: center;
+  padding: 2rem 1rem;
+}
+
+.empty-state h1 { margin-top: 0; }
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+/* Anket formu */
+
+.form-card--wide { max-width: 640px; }
+
+textarea, .field input[type="text"], .field input[maxlength] { font: inherit; }
+
+.counter { color: var(--muted); font-size: 0.9rem; margin: 0.3rem 0 0; text-align: right; }
+
+.optional { color: var(--muted); font-weight: 400; }
+
+.remove-option {
+  display: none;
+  margin-top: 0.35rem;
+  background: none;
+  border: 0;
+  color: var(--danger);
+  font: inherit;
+  font-weight: 600;
+  min-height: 44px;
+  padding: 0 0.25rem;
+  cursor: pointer;
+}
+
+.option-field.is-optional .remove-option { display: inline-block; }
+
+.option-field.is-collapsed { display: none; }
+
+.add-option {
+  width: 100%;
+  min-height: 44px;
+  margin-bottom: 1rem;
+  padding: 0.6rem 1rem;
+  font: inherit;
+  font-weight: 700;
+  color: var(--primary);
+  background: var(--surface);
+  border: 2px dashed var(--primary);
+  border-radius: var(--radius-control);
+  cursor: pointer;
+}
+
+.add-option[hidden] { display: none; }
+
+.submit-button--danger { background: var(--danger); }
+
+.page-title + .poll-feed { margin-top: 0; }
