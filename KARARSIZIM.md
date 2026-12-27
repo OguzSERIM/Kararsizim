@@ -605,7 +605,7 @@ Parolaları ve bağlantı adreslerini Claude Code sohbetine yapıştırma.
 
 - [x] Canlı adreste CSS ve fontlar yükleniyor, `/yonetim/` düzgün görünüyor
 - [x] Kayıt, anket oluşturma, misafir oyu ve üye oyu canlıda çalışıyor
-- [ ] Yeniden yayınlamadan sonra veriler duruyor
+- [x] Yeniden yayınlamadan sonra veriler duruyor
 - [x] Olmayan bir adres, hata ayıklama ekranı yerine özel 404 sayfasını gösteriyor
 - [x] Supabase'de Data API kapalı
 - [x] Depoda hiçbir gizli bilgi yok
