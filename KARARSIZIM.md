@@ -603,12 +603,12 @@ Parolaları ve bağlantı adreslerini Claude Code sohbetine yapıştırma.
 
 **Kabul kriterleri**
 
-- [ ] Canlı adreste CSS ve fontlar yükleniyor, `/yonetim/` düzgün görünüyor
+- [x] Canlı adreste CSS ve fontlar yükleniyor, `/yonetim/` düzgün görünüyor
 - [ ] Kayıt, anket oluşturma, misafir oyu ve üye oyu canlıda çalışıyor
 - [ ] Yeniden yayınlamadan sonra veriler duruyor
-- [ ] Olmayan bir adres, hata ayıklama ekranı yerine özel 404 sayfasını gösteriyor
+- [x] Olmayan bir adres, hata ayıklama ekranı yerine özel 404 sayfasını gösteriyor
 - [ ] Supabase'de Data API kapalı
-- [ ] Depoda hiçbir gizli bilgi yok
+- [x] Depoda hiçbir gizli bilgi yok
 
 **Prompt**
 
