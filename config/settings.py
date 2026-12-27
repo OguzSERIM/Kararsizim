@@ -112,6 +112,12 @@ else:
 
 AUTH_USER_MODEL = "accounts.User"
 
+# Giriş ve çıkış
+
+LOGIN_URL = "/giris/"
+LOGIN_REDIRECT_URL = "/"
+LOGOUT_REDIRECT_URL = "/"
+
 
 # Parola doğrulayıcıları
 

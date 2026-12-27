@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Giriş yap · Kararsızım{% endblock %}
+
+{% block content %}
+  <div class="form-card">
+    <h1>Giriş yap</h1>
+
+    <form method="post" action="">
+      {% csrf_token %}
+      {% if form.non_field_errors %}
+        <div class="form-error" role="alert">{{ form.non_field_errors|join:" " }}</div>
+      {% endif %}
+
+      {% for field in form %}
+        <div class="field">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {% if field.errors %}
+            <ul class="errorlist">{% for error in field.errors %}<li>{{ error }}</li>{% endfor %}</ul>
+          {% endif %}
+        </div>
+      {% endfor %}
+
+      <button type="submit" class="submit-button">Giriş yap</button>
+    </form>
+
+    <p class="form-footer">Hesabın yok mu? <a href="{% url 'accounts:register' %}">Kayıt ol</a></p>
+  </div>
+{% endblock %}

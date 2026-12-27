@@ -1,6 +1,8 @@
 from django.contrib.auth.models import AbstractUser, BaseUserManager
 from django.db import models
 
+from .validators import validate_username
+
 
 class UserManager(BaseUserManager):
     """E-posta ile giriş yapan kullanıcılar için yönetici."""
@@ -37,7 +39,12 @@ class User(AbstractUser):
     # Anketlerde yalnızca kullanıcı adı görünür. E-posta hiçbir herkese açık
     # yerde gösterilmez (bkz. KARARSIZIM.md, Bölüm 2.1).
     email = models.EmailField("e-posta", unique=True)
-    username = models.CharField("kullanıcı adı", max_length=20, unique=True)
+    username = models.CharField(
+        "kullanıcı adı",
+        max_length=20,
+        unique=True,
+        validators=[validate_username],
+    )
 
     USERNAME_FIELD = "email"
     REQUIRED_FIELDS = ["username"]
@@ -47,6 +54,12 @@ class User(AbstractUser):
     class Meta:
         verbose_name = "kullanıcı"
         verbose_name_plural = "kullanıcılar"
+
+    def save(self, *args, **kwargs):
+        # Kayıtlar her zaman küçük harfle tutulur (admin dahil).
+        self.email = self.email.lower()
+        self.username = self.username.lower()
+        super().save(*args, **kwargs)
 
     def __str__(self):
         # Varsayılan davranış e-postayı döndürür. Şablonda {{ user }} yazıldığında

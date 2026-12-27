@@ -13,6 +13,18 @@
 <body>
   <header class="site-header">
     <a class="site-logo" href="/">Kararsızım</a>
+    <nav class="site-nav" aria-label="Hesap">
+      {% if user.is_authenticated %}
+        <span class="site-user">@{{ user.username }}</span>
+        <form method="post" action="{% url 'accounts:logout' %}" class="inline-form">
+          {% csrf_token %}
+          <button type="submit" class="link-button">Çıkış yap</button>
+        </form>
+      {% else %}
+        <a href="{% url 'accounts:login' %}">Giriş yap</a>
+        <a href="{% url 'accounts:register' %}" class="nav-cta">Kayıt ol</a>
+      {% endif %}
+    </nav>
   </header>
   <main class="container">
     {% block content %}{% endblock %}
