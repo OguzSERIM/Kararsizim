@@ -604,7 +604,7 @@ Parolaları ve bağlantı adreslerini Claude Code sohbetine yapıştırma.
 **Kabul kriterleri**
 
 - [x] Canlı adreste CSS ve fontlar yükleniyor, `/yonetim/` düzgün görünüyor
-- [ ] Kayıt, anket oluşturma, misafir oyu ve üye oyu canlıda çalışıyor
+- [x] Kayıt, anket oluşturma, misafir oyu ve üye oyu canlıda çalışıyor
 - [ ] Yeniden yayınlamadan sonra veriler duruyor
 - [x] Olmayan bir adres, hata ayıklama ekranı yerine özel 404 sayfasını gösteriyor
 - [ ] Supabase'de Data API kapalı
