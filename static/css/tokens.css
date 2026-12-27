@@ -1,0 +1,26 @@
+:root {
+  /* Zemin ve metin */
+  --bg: #FBFAFF;
+  --surface: #FFFFFF;
+  --ink: #1B1440;
+  --muted: #625C80;
+  --line: #E4E0F2;          /* dekoratif ayraç */
+  --field-border: #8A84A8;  /* form alanı kenarlığı */
+
+  /* Marka */
+  --primary: #5B2EFF;       /* üzerinde beyaz metin */
+  --danger: #C4221A;
+
+  /* Seçenek renkleri: position 1-5 */
+  --opt-1: #FF6B5E;  --opt-1-soft: #FFE7E4;  /* mercan */
+  --opt-2: #3DA9FF;  --opt-2-soft: #DDF0FF;  /* gökyüzü */
+  --opt-3: #FFBE1A;  --opt-3-soft: #FFF1C7;  /* güneş */
+  --opt-4: #1CC79A;  --opt-4-soft: #D6F7EC;  /* nane */
+  --opt-5: #F265BD;  --opt-5-soft: #FDE1F3;  /* fuşya */
+
+  /* Biçim */
+  --radius-card: 20px;
+  --radius-control: 14px;
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-body: "Figtree", system-ui, sans-serif;
+}

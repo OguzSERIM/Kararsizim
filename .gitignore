@@ -1,0 +1,15 @@
+# Ortam ve gizli bilgiler
+.env*
+!.env.example
+.venv/
+
+# Veritabanı ve derleme çıktıları
+db.sqlite3
+staticfiles/
+.vercel/
+__pycache__/
+*.pyc
+
+# Editör
+.idea/
+.vscode/
