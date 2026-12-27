@@ -7,9 +7,9 @@
     <h1>Anketi silmek istiyor musun?</h1>
     <p class="poll-question">{{ poll.question }}</p>
     <p class="hint">Bu işlem geri alınamaz. Anketteki seçenekler de silinir.</p>
-    <form method="post" action="{% url 'polls:delete' poll.pk %}">
+    <form method="post" action="{% url 'polls:delete' poll.pk %}" class="js-busy">
       {% csrf_token %}
-      <button type="submit" class="submit-button submit-button--danger">Evet, sil</button>
+      <button type="submit" class="submit-button submit-button--danger" data-busy-text="Siliniyor…">Evet, sil</button>
     </form>
     <p class="form-footer"><a href="{% url 'polls:detail' poll.pk %}">Vazgeç</a></p>
   </div>

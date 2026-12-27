@@ -4,6 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}Kararsızım{% endblock %}</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235B2EFF'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23FFFFFF' font-family='sans-serif' font-weight='700'%3EK%3C/text%3E%3C/svg%3E">
+  <meta property="og:site_name" content="Kararsızım">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  {% block og %}
+    <meta property="og:title" content="Kararsızım">
+    <meta property="og:description" content="Kararsız kaldığın konuda diğerlerine danış.">
+    <meta property="og:url" content="{{ request.build_absolute_uri }}">
+  {% endblock %}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Figtree:wght@400;600;700&display=swap">
@@ -12,6 +21,7 @@
   <link rel="stylesheet" href="{% static 'css/components.css' %}">
 </head>
 <body>
+  <a class="skip-link" href="#main">Ana içeriğe atla</a>
   <header class="site-header">
     <a class="site-logo" href="/">Kararsızım</a>
     <nav class="site-nav" aria-label="Hesap">
@@ -30,9 +40,18 @@
       {% endif %}
     </nav>
   </header>
-  <main class="container">
+  <main id="main" class="container" tabindex="-1">
+    {% if messages %}
+      <ul class="flash-list" role="status">
+        {% for message in messages %}
+          <li class="flash">{{ message }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
     {% block content %}{% endblock %}
   </main>
   <script src="{% static 'js/vote.js' %}" defer></script>
+  <script src="{% static 'js/copy-link.js' %}" defer></script>
+  <script src="{% static 'js/form-busy.js' %}" defer></script>
 </body>
 </html>

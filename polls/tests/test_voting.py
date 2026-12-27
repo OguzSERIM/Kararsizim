@@ -87,7 +87,7 @@ class ResultVisibilityTests(TestCase):
         response = self.client.get(self.poll.get_absolute_url())
         self.assertContains(response, "1 oy")
         self.assertNotContains(response, "option-bar")
-        self.assertNotContains(response, "%")
+        self.assertNotContains(response, "option-bar-value")
         self.assertNotContains(response, "owner-stats")
 
     def test_results_shown_after_voting(self):

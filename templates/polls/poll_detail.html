@@ -2,11 +2,21 @@
 
 {% block title %}{{ poll.question }} · Kararsızım{% endblock %}
 
+{% block og %}
+  <meta property="og:title" content="{{ poll.question }} · Kararsızım">
+  <meta property="og:description" content="Kararsızım'da bu soruya sen de oy ver.">
+  <meta property="og:url" content="{{ request.build_absolute_uri }}">
+{% endblock %}
+
 {% block content %}
   <article class="poll-card poll-detail">
     <p class="poll-meta">@{{ poll.author.username }} · {{ poll.created_at|timesince }} önce</p>
     <h1 class="poll-question">{{ poll.question }}</h1>
     {% include "polls/_vote_block.html" %}
+    <div class="share" data-copy-link hidden>
+      <button type="button" class="share-button" data-copy-button>Bağlantıyı kopyala</button>
+      <span class="share-status" aria-live="polite" data-copy-status></span>
+    </div>
     {% if poll.is_owner %}
       <p class="card-actions"><a href="{% url 'polls:delete' poll.pk %}">Anketi sil</a></p>
     {% endif %}

@@ -6,7 +6,7 @@
   <div class="form-card">
     <h1>Giriş yap</h1>
 
-    <form method="post" action="">
+    <form method="post" action="" class="js-busy">
       {% csrf_token %}
       {% if form.non_field_errors %}
         <div class="form-error" role="alert">{{ form.non_field_errors|join:" " }}</div>
@@ -22,7 +22,7 @@
         </div>
       {% endfor %}
 
-      <button type="submit" class="submit-button">Giriş yap</button>
+      <button type="submit" class="submit-button" data-busy-text="Giriş yapılıyor…">Giriş yap</button>
     </form>
 
     <p class="form-footer">Hesabın yok mu? <a href="{% url 'accounts:register' %}">Kayıt ol</a></p>

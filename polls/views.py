@@ -1,3 +1,4 @@
+from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import ValidationError
 from django.core.paginator import Paginator
@@ -80,6 +81,7 @@ def create(request):
             except ValidationError as error:
                 form.add_error(None, error)
             else:
+                messages.success(request, "Anketin yayında. Şimdi paylaş!")
                 return redirect(poll.get_absolute_url())
     else:
         form = PollForm()
@@ -92,6 +94,7 @@ def delete(request, pk):
     poll = get_object_or_404(Poll, pk=pk, author=request.user, is_hidden=False)
     if request.method == "POST":
         poll.delete()
+        messages.success(request, "Anket silindi.")
         return redirect("polls:my_polls")
     return render(request, "polls/poll_confirm_delete.html", {"poll": poll})
 

@@ -1,4 +1,5 @@
 from django.conf import settings
+from django.contrib import messages
 from django.contrib.auth import login
 from django.contrib.auth.views import LoginView, LogoutView
 from django.shortcuts import redirect, render
@@ -28,6 +29,7 @@ def register(request):
         if form.is_valid():
             user = form.save()
             login(request, user)
+            messages.success(request, f"Hoş geldin, @{user.username}! Kararsız kaldığın bir şey var mı?")
             return redirect(_safe_next_url(request))
     else:
         form = RegisterForm()

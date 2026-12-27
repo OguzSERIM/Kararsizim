@@ -7,7 +7,7 @@
     <h1>Kayıt ol</h1>
     <p class="hint">Anketlerinde yalnızca kullanıcı adın görünür. E-postan gizli kalır.</p>
 
-    <form method="post" novalidate>
+    <form method="post" novalidate class="js-busy">
       {% csrf_token %}
       {% if form.non_field_errors %}
         <div class="form-error" role="alert">{{ form.non_field_errors|join:" " }}</div>
@@ -24,7 +24,7 @@
         </div>
       {% endfor %}
 
-      <button type="submit" class="submit-button">Hesabımı oluştur</button>
+      <button type="submit" class="submit-button" data-busy-text="Hesap oluşturuluyor…">Hesabımı oluştur</button>
     </form>
 
     <p class="form-footer">Zaten hesabın var mı? <a href="{% url 'accounts:login' %}">Giriş yap</a></p>

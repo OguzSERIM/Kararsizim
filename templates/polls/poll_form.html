@@ -7,7 +7,7 @@
   <div class="form-card form-card--wide">
     <h1>Anket oluştur</h1>
 
-    <form method="post" action="" id="poll-form" novalidate>
+    <form method="post" action="" id="poll-form" class="js-busy" novalidate>
       {% csrf_token %}
       {% if form.non_field_errors %}
         <div class="form-error" role="alert">{{ form.non_field_errors|join:" " }}</div>
@@ -35,7 +35,7 @@
 
       <button type="button" class="add-option" id="add-option" hidden>Seçenek ekle</button>
 
-      <button type="submit" class="submit-button">Anketi yayınla</button>
+      <button type="submit" class="submit-button" data-busy-text="Yayınlanıyor…">Anketi yayınla</button>
     </form>
   </div>
   <script src="{% static 'js/poll-form.js' %}" defer></script>

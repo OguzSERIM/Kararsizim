@@ -209,3 +209,80 @@ textarea, .field input[type="text"], .field input[maxlength] { font: inherit; }
 @media (prefers-reduced-motion: reduce) {
   .option-bar-fill { transition: none; }
 }
+/* Cila: erişilebilirlik, durum mesajları, paylaşım, taşma koruması */
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  background: var(--primary);
+  color: var(--surface);
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-control);
+  z-index: 10;
+}
+
+.skip-link:focus { top: 0.75rem; }
+
+.flash-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem;
+}
+
+.flash {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 6px solid var(--primary);
+  border-radius: var(--radius-control);
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.share-button {
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--primary);
+  background: var(--surface);
+  border: 2px solid var(--primary);
+  border-radius: var(--radius-control);
+  cursor: pointer;
+}
+
+.share-status { color: var(--muted); font-size: 0.95rem; }
+
+/* Uzun metinler (140 karakterlik soru, boşluksuz 60 karakterlik seçenek) taşmaz */
+
+.poll-question,
+.option-button,
+.option-bar-label,
+.poll-meta,
+.field input {
+  overflow-wrap: anywhere;
+}
+
+.poll-feed > * { min-width: 0; }
+
+.option-bar-label { min-width: 0; }
+
+img, svg { max-width: 100%; }
+
+main:focus { outline: none; }
+
+@media (max-width: 360px) {
+  .container { padding: 1rem 0.75rem; }
+  .site-header { padding: 0.6rem 0.75rem; }
+  .site-nav { gap: 0.5rem; font-size: 0.95rem; }
+  .intro h1 { font-size: 1.6rem; }
+}
